@@ -1,0 +1,193 @@
+:root{
+  --bg-1:#FFFBEA; --bg-2:#FFFFFF;
+  --text:#1D1D1F; --muted:#6B7280; --border:#E5E7EB; --row:#F9FAFB;
+  --shadow:0 1px 2px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.04);
+  --r-lg:16px; --r-md:10px;
+}
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0; font-family:Inter,system-ui,Arial,sans-serif; color:var(--text);
+  background: linear-gradient(180deg,var(--bg-1) 0%,var(--bg-2) 40%);
+}
+.app{min-height:100%; display:flex}
+
+/* sidebar */
+.sidebar{width:240px;background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;padding:24px 16px}
+.logo{font-weight:700;font-size:28px;color:#111827;margin-bottom:20px}
+.nav{display:flex;flex-direction:column;gap:6px}
+.link{padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--text);font-weight:600}
+.link:hover{background:var(--row)}
+.link.active{background:#F3F4F6;border:1px solid var(--border)}
+
+/* content */
+.main{flex:1;min-height:100vh;padding:32px}
+.page{max-width:1160px;margin:0 auto}
+
+/* header with search on LEFT */
+.header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.title{font-size:28px;margin:0}
+.search{position:relative;display:flex;align-items:center;background:#fff;border:1px solid var(--border);border-radius:var(--r-md);padding:8px 12px 8px 36px;box-shadow:var(--shadow);min-width:300px}
+.search svg{position:absolute;left:12px}
+.search input{border:none;outline:none;background:transparent;font-size:14px;width:100%}
+
+/* card + table shell */
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:10px}
+.table{width:100%;border-collapse:separate;border-spacing:0}
+th,td{border-bottom:1px solid var(--border);padding:16px 18px;font-size:14px}
+tbody tr:hover{background:var(--row)}
+/* --- logo size --- */
+.logo-img{
+  display:block;
+  width: 155px;         /* adjust until it matches your screenshot */
+  height:auto;
+}
+
+/* --- soft yellow shade behind the logo area (like the picture) --- */
+.sidebar{
+  position: relative;  /* so the glow can be positioned inside */
+}
+
+/* the glow */
+.sidebar::before{
+  content:"";
+  position:absolute;
+  top:-30px; left:-40px;
+  width: 240px;        /* controls glow spread */
+  height: 180px;
+  background:
+    radial-gradient(220px 120px at 120px 60px,
+      rgba(255, 251, 234, 0.95) 0%,
+      rgba(255, 251, 234, 0.65) 45%,
+      transparent 70%);
+  pointer-events:none;
+  z-index:0;
+}
+
+
+/* keep real content above the glow */
+.sidebar > *{ position:relative; z-index:1; }
+/* header — stack title over filters */
+.header{
+  display:flex;
+  flex-direction:column;      /* ← makes search appear below the title */
+  align-items:flex-start;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.filters{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;                 /* lets inputs size nicely */
+}
+
+
+.search{ min-width:320px; }   
+@media (max-width: 860px){
+  .filters{ flex-direction:column; align-items:stretch; }
+  .search{ min-width:0; width:100%; }
+}
+.status-select {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background-color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+.status-select {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th, .table td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+.table th {
+  cursor: pointer;
+  text-align: left;
+}
+.table tr:hover {
+  background-color: #f9f9f9;
+}
+
+.muted {
+  font-size: 12px;
+  color: #777;
+}
+
+.pager {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.pager button {
+  padding: 6px 10px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+body {
+  background-color: #f5f6f8; 
+  color: #333;
+  line-height: 1.4;
+}
+
+
+.page {
+  padding: 20px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0px 1px 3px rgba(0,0,0,0.05);
+  padding: 16px;
+}
+.filters{ display:flex; align-items:center; gap:10px; }
+.search{ position:relative; display:flex; align-items:center; background:#fff; border:1px solid #E5E7EB; border-radius:10px; padding:9px 12px 9px 36px; min-width:320px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+.search svg{ position:absolute; left:12px; }
+.search-input{ border:none; outline:none; background:transparent; width:100%; font-size:14px; }
+.status-select{ padding:9px 12px; border:1px solid #E5E7EB; border-radius:10px; background:#fff; font-size:14px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+
+/* table container + table */
+.table-card{ border:1px solid #E5E7EB; border-radius:16px; background:#fff; padding:6px; box-shadow:0 1px 2px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.04); }
+.table{ width:100%; border-collapse:separate; border-spacing:0; background:#fff; }
+.table th, .table td{ border-bottom:1px solid #EDEFF1; padding:18px 20px; font-size:14px; vertical-align:middle; }
+.table thead th{ color:#6B7280; font-weight:600; }
+.table tbody tr:hover{ background:#FAFAFB; }
+
+
+th.submitted, td.submitted, th.country, td.country{ text-align:right; }
+
+
+.card-footer{ display:flex; justify-content:flex-end; padding:12px 6px 6px; }
+.pager{ display:flex; align-items:center; gap:10px; }
+.page-btn{ min-width:34px; height:34px; padding:0 10px; border:1px solid #E5E7EB; background:#fff; border-radius:8px; box-shadow:0 1px 2px rgba(0,0,0,.06); cursor:pointer; font-weight:600; }
+.page-btn:disabled{ opacity:.5; cursor:not-allowed; }
+.page-indicator{ color:#6B7280; font-size:14px; }
+.page-btn.current{ background:#111827; color:#fff; border-color:#111827; }
+.table thead th{ user-select:none }
+.table thead th::after{ margin-left:6px; opacity:.55 }
+
+.table-card{ overflow:hidden; }
+
+
+.table thead th{
+  position:sticky; top:0; background:#fff; z-index:1;
+}
